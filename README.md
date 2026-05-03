@@ -1,1 +1,1 @@
-# greenrail-replit
+# greenrail-replit Create a GitHub repository for my Vibecode mobile app project. The project has two parts: a React Native Expo mobile app (in the mobile/ folder) and a Hono API backend (in the backend/ folder). Set up the repo with a proper .gitignore for Node.js/Expo projects, a README.md describing the project structure, and push the existing code from /home/user/workspace to the new repo on GitHub. Name the repo vibecode-app. update readme
