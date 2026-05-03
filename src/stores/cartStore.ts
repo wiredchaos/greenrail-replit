@@ -25,10 +25,12 @@ const emptyCart = (): Cart => ({
 
 function calculateTotals(cart: Cart): Cart {
   const subtotal = cart.items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const discountTotal = cart.items.reduce((sum, item) => sum + item.unitPrice * item.quantity * item.discount, 0)
-    + subtotal * cart.globalDiscount;
+  const itemDiscounts = cart.items.reduce((sum, item) => sum + item.unitPrice * item.quantity * item.discount, 0);
+  const afterItemDiscounts = subtotal - itemDiscounts;
+  const globalDiscountAmount = afterItemDiscounts * cart.globalDiscount;
+  const discountTotal = itemDiscounts + globalDiscountAmount;
   const taxTotal = cart.items.reduce((sum, item) => {
-    const itemNet = item.unitPrice * item.quantity * (1 - item.discount);
+    const itemNet = item.unitPrice * item.quantity * (1 - item.discount) * (1 - cart.globalDiscount);
     return sum + itemNet * item.product.taxRate;
   }, 0);
   const total = subtotal - discountTotal + taxTotal;
